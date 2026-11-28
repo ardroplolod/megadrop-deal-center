@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f1f">
+<title>MEGADROP · Black Friday 2026 Deal Center: price-checked deals</title>
+<meta name="description" content="Black Friday and Cyber Monday 2026 deals with prices read at the store, a check time and source on every listing, and an honest deal verdict.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="ticker" aria-label="Live deal ticker"><div class="ticker__track" id="ticker"></div></div>
+
+<header class="masthead" id="top">
+  <div class="topbar">
+    <span class="topbar__pill">BLACK FRIDAY 2026</span>
+    <span class="topbar__item" id="topbar-verified">Prices read at the store</span>
+    <span class="topbar__item topbar__item--hide-s">Every deal: store link · sale price · usual price · check time · source</span>
+    <a class="topbar__item topbar__link" href="#method">How we verify</a>
+    <span class="topbar__clock" id="topbar-clock" aria-live="off"></span>
+  </div>
+  <div class="brandbar">
+    <a class="logo" href="#top" aria-label="MEGADROP home">
+      <span class="logo__mark" aria-hidden="true">M</span>
+      <span class="logo__word">MEGA<b>DROP</b><small>Deal Center</small></span>
+    </a>
+    <form class="search" id="search-form" role="search">
+      <select id="search-cat" aria-label="Search in category"><option value="">All departments</option></select>
+      <input id="search" type="search" placeholder="Search verified deals: AirPods, OLED TV, LEGO, air fryer…" autocomplete="off" aria-label="Search deals">
+      <button type="submit">Search</button>
+    </form>
+    <div class="countdown" aria-label="Countdown to Cyber Monday">
+      <span class="countdown__label">Cyber Monday in</span>
+      <span class="countdown__digits" id="cm-countdown">--:--:--</span>
+    </div>
+  </div>
+  <nav class="mainnav" aria-label="Sections">
+    <button class="mainnav__burger" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+    <div class="mainnav__links" id="nav-links">
+      <a href="#market" data-nav="market" class="is-active">All Deals</a>
+      <a href="#best" data-nav="best">Best Deals</a>
+      <a href="#biggest" data-nav="biggest">Biggest Discounts</a>
+      <a href="#under50" data-nav="under50">Under $50</a>
+      <a href="#premium" data-nav="premium">Premium</a>
+      <a href="#gaming" data-nav="gaming">Gaming &amp; Tech</a>
+      <a href="#cyber" data-nav="cyber">Cyber Monday</a>
+      <a href="#stores" data-nav="stores">Store Directory</a>
+      <a href="#method" data-nav="method">Deal Verification</a>
+    </div>
+  </nav>
+  <div class="catbar" id="catbar" aria-label="Shop by category"></div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__promo">
+      <p class="hero__kicker">Nov 27 – 30 · Biggest sale weekend of 2026</p>
+      <h1 id="hero-title" class="hero__title"><span>BLACK</span><span>FRIDAY</span><em>2026</em></h1>
+      <p class="hero__upto">UP TO <strong id="hero-max">--%</strong> OFF <span>every price checked &amp; sourced</span></p>
+      <div class="hero__ctas">
+        <a class="btn btn--hot" href="#market">Shop all deals</a>
+        <a class="btn btn--ghost" href="#biggest">Biggest discounts</a>
+      </div>
+      <dl class="hero__stats" id="hero-stats"></dl>
+    </div>
+    <div class="hero__side">
+      <div class="hero__sidehead"><b>Today's highlights</b><span>top verdicts right now</span></div>
+      <div class="minigrid" id="hero-highlights"></div>
+    </div>
+  </section>
+
+  <section class="statstrip" id="statstrip" aria-label="Deal statistics"></section>
+
+  <section class="market" id="market" aria-labelledby="market-title">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="filters__head"><h2>Filters</h2><button type="button" id="clear-filters" class="linkbtn">Clear all</button></div>
+      <label class="field"><span>Category</span><select id="f-cat"><option value="">All categories</option></select></label>
+      <label class="field"><span>Store</span><select id="f-store"><option value="">All stores</option></select></label>
+      <div class="field"><span>Minimum discount: <b id="f-disc-out">0%</b></span><input id="f-disc" type="range" min="0" max="80" step="5" value="0" aria-label="Minimum discount percent"></div>
+      <div class="field field--row">
+        <label><span>Min price $</span><input id="f-min" type="number" min="0" inputmode="decimal" placeholder="0"></label>
+        <label><span>Max price $</span><input id="f-max" type="number" min="0" inputmode="decimal" placeholder="any"></label>
+      </div>
+      <fieldset class="field"><legend>Deal verdict</legend><div id="f-verdicts" class="chips"></div></fieldset>
+      <label class="check"><input type="checkbox" id="f-store-read"> Only prices read on the store page</label>
+      <div class="filters__facets" id="facet-stores"></div>
+    </aside>
+    <div class="market__main">
+      <div class="market__bar">
+        <h2 id="market-title">All verified deals <span class="count" id="result-count"></span></h2>
+        <div class="market__tools">
+          <div class="activechips" id="active-chips"></div>
+          <label class="sort"><span>Sort</span>
+            <select id="sort">
+              <option value="quality">Best deal quality</option>
+              <option value="discount">Biggest discount</option>
+              <option value="low">Lowest price</option>
+              <option value="high">Highest price</option>
+              <option value="savings">Biggest $ savings</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn--small mobile-only" id="filters-toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+  </section>
+
+  <section class="rail rail--fire" id="best"><header class="rail__head"><h2>🔥 Hottest Deals</h2><p>Highest deal-quality scores: deep cuts with prices read at the store and a corroborated usual price.</p></header><div class="rail__row" data-rail="best"></div></section>
+  <section class="rail rail--yellow" id="biggest"><header class="rail__head"><h2>Biggest Discounts</h2><p>Ranked by the percentage we calculate from the sale price and the usual price.</p></header><div class="rail__row rail__row--ranked" data-rail="biggest"></div></section>
+  <section class="rail rail--white" id="under50"><header class="rail__head"><h2>Under $50</h2><p>Stocking stuffers and small upgrades, every one price-checked.</p></header><div class="rail__row" data-rail="under50"></div></section>
+  <section class="rail rail--gold" id="premium"><header class="rail__head"><h2>Premium Deals</h2><p>OLED TVs, laptops, flagship audio and big-ticket appliances at $400 and up.</p></header><div class="rail__row" data-rail="premium"></div></section>
+  <section class="rail rail--neon" id="gaming"><header class="rail__head"><h2>Gaming &amp; Tech Festival</h2><p>Consoles, controllers, games, laptops and monitors.</p></header><div class="rail__row" data-rail="gaming"></div></section>
+  <section class="cyber" id="cyber" aria-labelledby="cyber-title"></section>
+  <section class="stores" id="stores" aria-labelledby="stores-title"></section>
+  <section class="method" id="method" aria-labelledby="method-title"></section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+<dialog class="detail" id="detail"></dialog>
+</body>
+</html>

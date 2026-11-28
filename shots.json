@@ -1,0 +1,7 @@
+[
+  { "file": "1-cover.jpg", "path": "/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-deal-grid.jpg", "path": "/#deals?minPct=40&sort=discount", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-filters-evidence.jpg", "path": "/#deals?q=apple&sort=quality", "viewport": { "width": 1280, "height": 800 },
+    "actions": ["document.querySelector('#grid [data-open]').click()"] },
+  { "file": "4-phone.jpg", "path": "/", "viewport": { "width": 390, "height": 844 }, "scale": 1.5 }
+]
